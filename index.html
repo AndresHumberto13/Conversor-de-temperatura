@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Temperaturas - Andrés Humberto Lázaro Ángeles</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            --card-bg: rgba(30, 41, 59, 0.78);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --accent-primary: #06b6d4;
+            --accent-secondary: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --input-bg: rgba(15, 23, 42, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 35px 40px;
+            max-width: 780px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Encabezado institucional limpio y centrado */
+        header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 25px;
+        }
+
+        .instituto {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #e2e8f0;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #38bdf8, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            font-size: 0.98rem;
+            color: var(--text-main);
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+
+        span.carrera {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: var(--accent-primary);
+            font-weight: 600;
+            background: rgba(6, 182, 212, 0.14);
+            padding: 4px 16px;
+            border-radius: 20px;
+            margin-top: 2px;
+        }
+
+        /* Descripción */
+        .description {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* Controles de entrada */
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px 20px;
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        /* Botones */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-convertir {
+            background: linear-gradient(135deg, #06b6d4, #0284c7);
+            color: white;
+            box-shadow: 0 8px 20px -4px rgba(6, 182, 212, 0.45);
+        }
+
+        .btn-convertir:hover {
+            box-shadow: 0 12px 24px -4px rgba(6, 182, 212, 0.65);
+            opacity: 0.95;
+        }
+
+        .btn-limpiar {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-limpiar:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        /* Sección de Resultados */
+        .results-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .result-card {
+            background: var(--input-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 20px 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(52, 211, 153, 0.4);
+        }
+
+        .result-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #06b6d4, #10b981);
+        }
+
+        .result-unit-name {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #34d399;
+        }
+
+        /* Mensaje de error */
+        .error-msg {
+            color: #f87171;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        /* Responsivo */
+        @media (max-width: 650px) {
+            .controls-grid, .buttons-grid, .results-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 25px 20px;
+            }
+            .instituto {
+                font-size: 0.9rem;
+            }
+            header h1 {
+                font-size: 1.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Encabezado sin iconos, con el nombre del Instituto -->
+        <header>
+            <div class="instituto">INSTITUTO TECNOLÓGICO DEL VALLE DE OAXACA</div>
+            <h1>Conversor de temperaturas</h1>
+            <p>Alumno: Andrés Humberto Lázaro Ángeles</p>
+            <span class="carrera">1 A Ing. Informática</span>
+        </header>
+
+        <!-- Texto descriptivo -->
+        <p class="description">
+            Este software realiza conversiones de temperatura entre Celsius, Fahrenheit, Rankine y Kelvin. 
+            Para utilizarlo, ingresa el valor y la temperatura que deseas convertir.
+        </p>
+
+        <!-- Mensaje de validación -->
+        <div id="errorMsg" class="error-msg">Por favor, ingresa un valor numérico válido.</div>
+
+        <!-- Campos de entrada -->
+        <div class="controls-grid">
+            <input type="number" id="tempInput" placeholder="Ingrese el valor..." step="any">
+            <select id="unitSelect" onchange="actualizarEtiquetas()">
+                <option value="C">Celsius (°C)</option>
+                <option value="F">Fahrenheit (°F)</option>
+                <option value="K">Kelvin (K)</option>
+                <option value="R">Rankine (°R)</option>
+            </select>
+        </div>
+
+        <!-- Botones -->
+        <div class="buttons-grid">
+            <button class="btn-convertir" onclick="convertirTemperatura()">Convertir</button>
+            <button class="btn-limpiar" onclick="limpiarCampos()">Limpiar</button>
+        </div>
+
+        <!-- Tarjetas de resultados -->
+        <div class="results-title">Resultados</div>
+        <div class="results-grid">
+            <div class="result-card">
+                <div class="result-unit-name" id="label1">FAHRENHEIT</div>
+                <div class="result-value" id="res1">-- °F</div>
+            </div>
+            <div class="result-card">
+                <div class="result-unit-name" id="label2">KELVIN</div>
+                <div class="result-value" id="res2">-- K</div>
+            </div>
+            <div class="result-card">
+                <div class="result-unit-name" id="label3">RANKINE</div>
+                <div class="result-value" id="res3">-- °R</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function actualizarEtiquetas() {
+            const unidad = document.getElementById('unitSelect').value;
+            const l1 = document.getElementById('label1');
+            const l2 = document.getElementById('label2');
+            const l3 = document.getElementById('label3');
+            const r1 = document.getElementById('res1');
+            const r2 = document.getElementById('res2');
+            const r3 = document.getElementById('res3');
+
+            if (unidad === 'C') {
+                l1.textContent = 'FAHRENHEIT'; r1.textContent = '-- °F';
+                l2.textContent = 'KELVIN';     r2.textContent = '-- K';
+                l3.textContent = 'RANKINE';    r3.textContent = '-- °R';
+            } else if (unidad === 'F') {
+                l1.textContent = 'CELSIUS';    r1.textContent = '-- °C';
+                l2.textContent = 'KELVIN';     r2.textContent = '-- K';
+                l3.textContent = 'RANKINE';    r3.textContent = '-- °R';
+            } else if (unidad === 'K') {
+                l1.textContent = 'CELSIUS';    r1.textContent = '-- °C';
+                l2.textContent = 'FAHRENHEIT'; r2.textContent = '-- °F';
+                l3.textContent = 'RANKINE';    r3.textContent = '-- °R';
+            } else if (unidad === 'R') {
+                l1.textContent = 'CELSIUS';    r1.textContent = '-- °C';
+                l2.textContent = 'FAHRENHEIT'; r2.textContent = '-- °F';
+                l3.textContent = 'KELVIN';     r3.textContent = '-- K';
+            }
+
+            if (document.getElementById('tempInput').value !== '') {
+                convertirTemperatura();
+            }
+        }
+
+        function convertirTemperatura() {
+            const inputVal = document.getElementById('tempInput').value;
+            const unidad = document.getElementById('unitSelect').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (inputVal === '' || isNaN(inputVal)) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+            errorMsg.style.display = 'none';
+
+            const val = parseFloat(inputVal);
+            let c, f, k, r;
+
+            switch (unidad) {
+                case 'C':
+                    c = val;
+                    break;
+                case 'F':
+                    c = (val - 32) * 5 / 9;
+                    break;
+                case 'K':
+                    c = val - 273.15;
+                    break;
+                case 'R':
+                    c = (val - 491.67) * 5 / 9;
+                    break;
+            }
+
+            f = (c * 9 / 5) + 32;
+            k = c + 273.15;
+            r = (c + 273.15) * 9 / 5;
+
+            const r1 = document.getElementById('res1');
+            const r2 = document.getElementById('res2');
+            const r3 = document.getElementById('res3');
+
+            if (unidad === 'C') {
+                r1.textContent = `${f.toFixed(2)} °F`;
+                r2.textContent = `${k.toFixed(2)} K`;
+                r3.textContent = `${r.toFixed(2)} °R`;
+            } else if (unidad === 'F') {
+                r1.textContent = `${c.toFixed(2)} °C`;
+                r2.textContent = `${k.toFixed(2)} K`;
+                r3.textContent = `${r.toFixed(2)} °R`;
+            } else if (unidad === 'K') {
+                r1.textContent = `${c.toFixed(2)} °C`;
+                r2.textContent = `${f.toFixed(2)} °F`;
+                r3.textContent = `${r.toFixed(2)} °R`;
+            } else if (unidad === 'R') {
+                r1.textContent = `${c.toFixed(2)} °C`;
+                r2.textContent = `${f.toFixed(2)} °F`;
+                r3.textContent = `${k.toFixed(2)} K`;
+            }
+        }
+
+        function limpiarCampos() {
+            document.getElementById('tempInput').value = '';
+            document.getElementById('unitSelect').value = 'C';
+            document.getElementById('errorMsg').style.display = 'none';
+            actualizarEtiquetas();
+        }
+
+        document.getElementById('tempInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                convertirTemperatura();
+            }
+        });
+    </script>
+
+</body>
+</html>
